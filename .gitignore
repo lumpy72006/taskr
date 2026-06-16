@@ -1,0 +1,3 @@
+venv/
+taskr.egg-info/
+__pycache__/
