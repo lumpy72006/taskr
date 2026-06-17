@@ -26,10 +26,12 @@ def init_db():
 
 def insert_task(title, priority="medium", due=None, tags=None):
     with get_connection() as conn:
-        conn.execute(
+        cursor = conn.execute(
             "INSERT INTO tasks (title, priority, due, tags, created) VALUES (?, ?, ?, ?, datetime('now'))",
             (title, priority, due, tags)
         )
+        task_id = cursor.lastrowid
+        return task_id
 
 def fetch_all_tasks():
     with get_connection() as conn:
@@ -37,11 +39,20 @@ def fetch_all_tasks():
 
 def mark_done(task_id):
     with get_connection() as conn:
-        conn.execute("UPDATE tasks SET done = 1 WHERE id = ?", (task_id,))
+        cursor = conn.cursor()
+        cursor.execute("UPDATE tasks SET done = 1 WHERE id = ?", (task_id,))
+
+        if cursor.rowcount == 0:
+            raise ValueError(f"No task with ID {task_id}")
 
 def delete_task(task_id):
     with get_connection() as conn:
-        conn.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+
+        # if no row matched the ID, rowcount will be 0
+        if cursor.rowcount == 0:
+            raise ValueError(f"No task with ID {task_id}")
 
 def fetch_overdue_tasks():
     with get_connection() as conn:
