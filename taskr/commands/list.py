@@ -1,13 +1,22 @@
 import typer
-from taskr.db import fetch_all_tasks
+from taskr.db import fetch_tasks
+from taskr.utils.display import render_tasks
 
 
-def list_tasks():
-    """List all tasks"""
-    tasks = fetch_all_tasks()
+def list_tasks(
+    tag: str = typer.Option(None, "--tag"),
+    due: str = typer.Option(None, "--due"),
+    priority: str = typer.Option(None, "--priority"),
+    done: bool = typer.Option(None, "--done/--not-done"),
+    overdue: bool = typer.Option(None, "--overdue")
+):
+    """List tasks, optionally filtered"""
+    tasks = fetch_tasks(tag=tag, due=due, priority=priority, done=done, overdue=overdue)
     if not tasks:
-        typer.echo("Your task list is empty!")
+        if any([tag, due, priority, done is not None, overdue is not None]):
+            typer.echo("No tasks match that filter")
+        else:
+            typer.echo("Your task list is empty!")
         return
 
-    for task in tasks:
-        typer.echo(f"#{task['id']}: {task['title']}. Due on {task['due']}")
+    render_tasks(tasks)
