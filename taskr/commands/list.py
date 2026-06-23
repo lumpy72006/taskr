@@ -1,14 +1,15 @@
 import typer
+from typing import Annotated
 from taskr.db import fetch_tasks
 from taskr.utils.display import render_tasks
 
 
 def list_tasks(
-    tag: str = typer.Option(None, "--tag"),
-    due: str = typer.Option(None, "--due"),
-    priority: str = typer.Option(None, "--priority"),
-    done: bool = typer.Option(None, "--done/--not-done"),
-    overdue: bool = typer.Option(None, "--overdue")
+    tag: Annotated[str | None, typer.Option("--tag")] = None,
+    due: Annotated[str | None, typer.Option("--due")] = None,
+    priority: Annotated[str | None, typer.Option("--priority")] = None,
+    done: Annotated[bool | None, typer.Option("--done/--not-done")] = None,
+    overdue: Annotated[bool | None, typer.Option("--overdue")] = None
 ):
     """List tasks, optionally filtered"""
     tasks = fetch_tasks(tag=tag, due=due, priority=priority, done=done, overdue=overdue)

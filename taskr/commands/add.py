@@ -1,12 +1,13 @@
 import typer
+from typing import Annotated
 from taskr.db import insert_task
 from taskr.utils.dates import resolve_due_filter
 
 def add(
-    title: str = typer.Argument(..., help="task description"),
-    priority: str = typer.Option("medium", "--priority", "-p", help="low, medium or high"),
-    due: str = typer.Option(None, "--due", help="Due date, e.g. 2025-07-02"),
-    tags: str = typer.Option(None, "--tag", help="Comma-separated tags, e.g. work,urgent")
+    title: Annotated[str, typer.Argument(help="task description")],
+    priority: Annotated[str, typer.Option("--priority", "-p", help="low, medium or high")] = "medium",
+    due: Annotated[str | None, typer.Option("--due", help="Due date, e.g. 2025-07-02")] = None,
+    tags: Annotated[str | None, typer.Option("--tag", help="Comma-separated tags, e.g. work, urgent")] = None,
 ):
     """Add a new task"""
     if due is not None:

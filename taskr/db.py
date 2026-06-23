@@ -53,6 +53,7 @@ def fetch_tasks(tag=None, due=None, priority=None, done=None, overdue=None):
         params.append(1 if done else 0)
 
     if overdue is not None:
+        # overdue implies not done
         query += " AND due < date('now') AND done = 0"
 
 

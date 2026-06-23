@@ -1,7 +1,8 @@
 import typer
+from typing import Annotated
 from taskr.db import delete_task
 
-def delete(task_id: int = typer.Argument(..., help="id of task to delete")):
+def delete(task_id: Annotated[int, typer.Argument(help="id of task to delete")]):
     """Delete task"""
     try:
         delete_task(task_id)
